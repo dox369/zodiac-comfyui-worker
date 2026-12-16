@@ -2,17 +2,23 @@ FROM runpod/worker-comfyui:5.10.0-base-cuda12.8.1
 
 RUN python3 -c "import os, sys, subprocess, zipfile; \
 cdir = '/comfyui' if os.path.isdir('/comfyui/custom_nodes') else '/workspace/ComfyUI'; \
-[os.makedirs(f'{cdir}/models/{d}', exist_ok=True) for d in ['insightface','facerestore_models','upscale_models']]; \
+[os.makedirs(f'{cdir}/models/{d}', exist_ok=True) for d in ['insightface','facerestore_models','upscale_models','checkpoints','ipadapter','clip_vision']]; \
 os.makedirs('/root/.insightface/models/buffalo_l', exist_ok=True); \
 gh, hf = 'https://github.com', 'https://huggingface.co'; \
-repo = f'{cdir}/custom_nodes/ComfyUI-ReActor'; \
-subprocess.run(['git', 'clone', '--depth=1', gh + '/Gourieff/ComfyUI-ReActor.git', repo], check=True); \
+for name, url in [ \
+    ('ComfyUI-ReActor', gh + '/Gourieff/ComfyUI-ReActor.git'), \
+    ('ComfyUI_IPAdapter_plus', gh + '/cubiq/ComfyUI_IPAdapter_plus.git') \
+]: \
+    subprocess.run(['git', 'clone', '--depth=1', url, f'{cdir}/custom_nodes/{name}'], check=True); \
 subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-cache-dir', 'insightface', 'onnxruntime-gpu', 'albumentations', 'opencv-python-headless', 'scipy', 'tqdm'], check=True); \
-subprocess.run([sys.executable, f'{repo}/install.py'], check=False); \
+subprocess.run([sys.executable, f'{cdir}/custom_nodes/ComfyUI-ReActor/install.py'], check=False); \
 files = [ \
     (f'{cdir}/models/insightface/inswapper_128.onnx', hf + '/ezioruan/inswapper_128.onnx/resolve/main/inswapper_128.onnx'), \
     (f'{cdir}/models/facerestore_models/GFPGANv1.4.pth', gh + '/TencentARC/GFPGAN/releases/download/v1.3.4/GFPGANv1.4.pth'), \
     (f'{cdir}/models/upscale_models/4x-UltraSharp.pth', hf + '/Kim2091/UltraSharp/resolve/main/4x-UltraSharp.pth'), \
+    (f'{cdir}/models/checkpoints/sd_xl_base_1.0.safetensors', hf + '/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors'), \
+    (f'{cdir}/models/ipadapter/ip-adapter-plus_sdxl_vit-h.safetensors', hf + '/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors'), \
+    (f'{cdir}/models/clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors', hf + '/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors'), \
     ('/tmp/buffalo_l.zip', gh + '/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip'), \
 ]; \
 [subprocess.run(['wget', '-q', '-O', dst, url], check=True) for dst, url in files]; \
