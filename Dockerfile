@@ -37,9 +37,9 @@ files = [ \
 [subprocess.run(['wget', '-nv', '-O', dst, url], check=True) for dst, url in files]"
 
 
-
 # Layer 4: Automatic Animal Segmentation (ComfyUI-Florence2)
 RUN python3 -c "import os, sys, subprocess; \
 cdir = '/comfyui' if os.path.isdir('/comfyui/custom_nodes') else '/workspace/ComfyUI'; \
-subprocess.run(['git', 'clone', '--depth=1', 'https://github.com', f'{cdir}/custom_nodes/ComfyUI-Florence2'], check=True); \
+gh = 'https://github.com'; \
+subprocess.run(['git', 'clone', '--depth=1', gh + '/kijai/ComfyUI-Florence2.git', f'{cdir}/custom_nodes/ComfyUI-Florence2'], check=True); \
 subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-cache-dir', 'timm', 'einops', 'transformers>=4.44.0'], check=True)"
