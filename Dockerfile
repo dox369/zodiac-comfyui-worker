@@ -7,7 +7,7 @@ cdir = '/comfyui' if os.path.isdir('/comfyui/custom_nodes') else '/workspace/Com
 os.makedirs('/root/.insightface/models/buffalo_l', exist_ok=True); \
 gh = 'https://github.com'; \
 subprocess.run(['git', 'clone', '--depth=1', gh + '/Gourieff/ComfyUI-ReActor.git', f'{cdir}/custom_nodes/ComfyUI-ReActor'], check=True); \
-subprocess.run(['git', 'clone', '--depth=1', gh + '/cubiq/ComfyUI_IPAdapter_plus.git', f'{cdir}/custom_nodes/ComfyUI_IPAdapter_plus'], check=False); \
+subprocess.run(['comfy-node-install', 'comfyui_ipadapter_plus'], check=True); \
 subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-cache-dir', 'insightface', 'onnxruntime-gpu', 'albumentations', 'opencv-python-headless', 'scipy', 'tqdm'], check=True); \
 subprocess.run([sys.executable, f'{cdir}/custom_nodes/ComfyUI-ReActor/install.py'], check=False)"
 
