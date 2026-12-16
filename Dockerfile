@@ -1,9 +1,9 @@
 FROM runpod/worker-comfyui:5.10.0-base-cuda12.8.1
 
-RUN python3 -c "import os, sys, subprocess; \
+RUN python3 -c "import os, sys, subprocess, zipfile; \
 cdir = '/comfyui' if os.path.isdir('/comfyui/custom_nodes') else '/workspace/ComfyUI'; \
 [os.makedirs(f'{cdir}/models/{d}', exist_ok=True) for d in ['insightface','facerestore_models','upscale_models']]; \
-os.makedirs('/root/.insightface/models', exist_ok=True); \
+os.makedirs('/root/.insightface/models/buffalo_l', exist_ok=True); \
 gh, hf = 'https://github.com', 'https://huggingface.co'; \
 repo = f'{cdir}/custom_nodes/ComfyUI-ReActor'; \
 subprocess.run(['git', 'clone', '--depth=1', gh + '/Gourieff/ComfyUI-ReActor.git', repo], check=True); \
@@ -16,5 +16,5 @@ files = [ \
     ('/tmp/buffalo_l.zip', gh + '/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip'), \
 ]; \
 [subprocess.run(['wget', '-q', '-O', dst, url], check=True) for dst, url in files]; \
-subprocess.run(['unzip', '-q', '/tmp/buffalo_l.zip', '-d', '/root/.insightface/models/buffalo_l'], check=True); \
+zipfile.ZipFile('/tmp/buffalo_l.zip').extractall('/root/.insightface/models/buffalo_l'); \
 os.remove('/tmp/buffalo_l.zip')"
