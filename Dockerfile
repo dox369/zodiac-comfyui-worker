@@ -34,7 +34,7 @@ downloads = [ \
   (f'{base}/models/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors', f'{hf}/Comfy-Org/Flux-1-Kontext-Dev/resolve/main/split_files/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors'), \
   (f'{base}/models/text_encoders/clip_l.safetensors', f'{hf}/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors'), \
   (f'{base}/models/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors', f'{hf}/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn_scaled.safetensors'), \
-  (f'{base}/models/vae/ae.safetensors', f'{hf}/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors') \
+  (f'{base}/models/vae/ae.safetensors', f'{hf}/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/vae/ae.safetensors')
 ]; \
 [subprocess.run(['wget', '-nv', '-O', path, link], check=True) for path, link in downloads]"
 
