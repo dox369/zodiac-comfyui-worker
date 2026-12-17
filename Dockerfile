@@ -26,16 +26,18 @@ zipfile.ZipFile('/tmp/buffalo_l.zip').extractall('/root/.insightface/models/buff
 os.remove('/tmp/buffalo_l.zip')"
 
 
-# Layer 3: Flux.1 Kontext FP8 + Ungated FLUX.1-schnell VAE + Text Encoders
-RUN mkdir -p /comfyui/models/diffusion_models /comfyui/models/text_encoders /comfyui/models/vae && \
-    wget -qO /comfyui/models/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors \
-      "https://huggingface.co" && \
-    wget -qO /comfyui/models/text_encoders/clip_l.safetensors \
-      "https://huggingface.co" && \
-    wget -qO /comfyui/models/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors \
-      "https://huggingface.co" && \
-    wget -qO /comfyui/models/vae/ae.safetensors \
-      "https://huggingface.co"
+ RUN python3 -c "import os, subprocess; \
+base = '/comfyui' if os.path.isdir('/comfyui/models') else '/workspace/ComfyUI'; \
+[os.makedirs(f'{base}/models/{f}', exist_ok=True) for f in ['diffusion_models', 'text_encoders', 'vae']]; \
+hf = 'https://huggingface.co'; \
+downloads = [ \
+  (f'{base}/models/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors', f'{hf}/Comfy-Org/flux1-kontext-dev_ComfyUI/resolve/main/split_files/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors'), \
+  (f'{base}/models/text_encoders/clip_l.safetensors', f'{hf}/comfy/flux_text_encoders/resolve/main/clip_l.safetensors'), \
+  (f'{base}/models/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors', f'{hf}/comfy/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn_scaled.safetensors'), \
+  (f'{base}/models/vae/ae.safetensors', f'{hf}/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors') \
+]; \
+[subprocess.run(['wget', '-nv', '-O', path, link], check=True) for path, link in downloads]"
+
 
 
 # Layer 4: Automatic Animal Segmentation (ComfyUI-Florence2)
