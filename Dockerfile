@@ -25,16 +25,17 @@ files = [ \
 zipfile.ZipFile('/tmp/buffalo_l.zip').extractall('/root/.insightface/models/buffalo_l'); \
 os.remove('/tmp/buffalo_l.zip')"
 
-# Layer 3: SDXL Base + IP-Adapter SDXL Plus + ViT-H CLIP Vision
-RUN python3 -c "import os, subprocess; \
-cdir = '/comfyui' if os.path.isdir('/comfyui/custom_nodes') else '/workspace/ComfyUI'; \
-hf = 'https://huggingface.co'; \
-files = [ \
-    (f'{cdir}/models/checkpoints/sd_xl_base_1.0.safetensors', hf + '/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors'), \
-    (f'{cdir}/models/ipadapter/ip-adapter-plus_sdxl_vit-h.safetensors', hf + '/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors'), \
-    (f'{cdir}/models/clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors', hf + '/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors'), \
-]; \
-[subprocess.run(['wget', '-nv', '-O', dst, url], check=True) for dst, url in files]"
+
+# Layer 3: Flux.1 Kontext FP8 + Ungated FLUX.1-schnell VAE + Text Encoders
+RUN mkdir -p /comfyui/models/diffusion_models /comfyui/models/text_encoders /comfyui/models/vae && \
+    wget -qO /comfyui/models/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors \
+      "https://huggingface.co" && \
+    wget -qO /comfyui/models/text_encoders/clip_l.safetensors \
+      "https://huggingface.co" && \
+    wget -qO /comfyui/models/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors \
+      "https://huggingface.co" && \
+    wget -qO /comfyui/models/vae/ae.safetensors \
+      "https://huggingface.co"
 
 
 # Layer 4: Automatic Animal Segmentation (ComfyUI-Florence2)
